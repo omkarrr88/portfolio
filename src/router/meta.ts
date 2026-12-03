@@ -1,4 +1,4 @@
-import { capitalise, eventName, heroResults, listJoin, numberWord } from '../content/copy'
+import { capitalise, eventName, heroResults, numberWord } from '../content/copy'
 import { projectById, projects } from '../content/projects'
 import { achievements, education, experience, leadership, person, publication } from '../content/profile'
 import { ABOUT_IDS, type AboutId, type Route } from './routes'
@@ -64,14 +64,22 @@ const ABOUT_DESCRIPTIONS: Record<AboutId, string> = {
 const titled = (...parts: string[]) => [...parts, SITE].join(' · ')
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
-/** Who, the latest results, the job and availability: what search results and link previews show for home. */
+/** "7th" or "Top 10" as a place in the field, so the rest can be counted as top-ten finishes. */
+const placeOf = (result: string): number => Number(result.match(/\d+/)?.[0] ?? Infinity)
+
+/**
+ * Who, the best result and how many more, and the job: short enough that search
+ * results show all of it (about 160 characters).
+ */
 const homeDescription = (): string => {
-  const results = heroResults.map((a) => [lowerFirst(a.result), a.field, 'at', eventName(a)].filter(Boolean).join(' '))
+  const [best, ...rest] = heroResults
+  const more = rest.length > 0 && rest.every((a) => placeOf(a.result) <= 10)
+    ? `, plus ${numberWord(rest.length)} more top-10 hackathon finishes`
+    : ''
   return [
     `${SITE}, ${lowerFirst(person.role)} in ${person.place}.`,
-    results.length > 0 ? `${capitalise(listJoin(results))}.` : '',
+    best ? `${capitalise([lowerFirst(best.result), best.field, 'at', eventName(best)].filter(Boolean).join(' '))}${more}.` : '',
     `${job.role} at ${job.short}.`,
-    person.availability,
   ]
     .filter(Boolean)
     .join(' ')
@@ -79,7 +87,7 @@ const homeDescription = (): string => {
 const itemYaw = (base: number, index: number) => base + ((index % 3) - 1) * ITEM_YAW_STEP
 
 const WORK: Crumb = { label: 'Work', href: '/#work' }
-const RECORD: Crumb = { label: 'Record', href: '/#record' }
+const RECORD: Crumb = { label: 'Achievements', href: '/#record' }
 const ABOUT: Crumb = { label: 'About', href: '/#about' }
 
 const recordItem = (id: string) => {
@@ -113,7 +121,7 @@ export function metaFor(route: Route): PageMeta {
       const item = recordItem(route.id)
       const label = item?.label ?? 'Result'
       return {
-        title: titled(item?.title ?? 'Result', 'Record'),
+        title: titled(item?.title ?? 'Result', 'Achievements'),
         description: item ? `${item.detail}: ${item.event}.` : '',
         label,
         crumbs: [RECORD, { label, href: `/record/${route.id}` }],

@@ -88,11 +88,12 @@
   position: absolute;
   inset: -20% -12% -20% -8%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(11, 10, 9, 0.85), rgba(11, 10, 9, 0));
+  background: radial-gradient(closest-side, rgba(11, 10, 9, 0.92) 45%, rgba(11, 10, 9, 0));
   pointer-events: none;
 }
 
 .page-head__title {
+  text-shadow: var(--knockout);
   max-width: 21ch;
   font-size: var(--headline);
   line-height: 1.04;
@@ -128,6 +129,7 @@
 }
 
 .marker {
+  text-shadow: var(--knockout);
   display: flex;
   align-items: center;
   gap: 14px;

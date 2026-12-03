@@ -72,7 +72,7 @@ export const hackathons: readonly Achievement[] = achievements.filter((a) => a.k
 const competitions: readonly Achievement[] = achievements.filter((a) => a.kind !== 'hackathon')
 
 /** The hero lists this many results; the Record chapter has the rest. */
-const HERO_RESULTS = 3
+const HERO_RESULTS = 4
 export const heroResults: readonly Achievement[] = hackathons.slice(0, HERO_RESULTS)
 
 /** The project a result was finally won with (the last round). */

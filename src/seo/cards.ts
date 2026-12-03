@@ -17,11 +17,16 @@ export interface Card {
 
 const [job] = experience
 const [degree] = education
-const toolCount = skills.reduce((n, g) => n + g.items.length, 0)
+
+/** One line of alt text: each part ends in one full stop, and the accent's line breaks become semicolons. */
+const sentence = (text: string): string => text.replace(/\s*\n\s*/g, '; ').replace(/[.\s]+$/, '')
 
 const describe = (card: Omit<Card, 'alt'>): Card => ({
   ...card,
-  alt: [card.title, card.subtitle, card.accent].filter(Boolean).join('. ') + `. ${person.name}, ${person.role}.`,
+  alt: [card.title, card.subtitle, card.accent, `${person.name}, ${person.role}`]
+    .filter(Boolean)
+    .map(sentence)
+    .join('. ') + '.',
 })
 
 /** The share image for a route; null for pages that use the home card (the 404). */
@@ -87,7 +92,7 @@ export function cardFor(route: Route): Card | null {
             eyebrow: 'About · Toolkit',
             title: 'What I reach for',
             subtitle: skills.map((g) => g.group).join(' · '),
-            accent: `${skills.length} groups, ${toolCount} tools`,
+            accent: `${skills.length} areas`,
           })
       }
       return null

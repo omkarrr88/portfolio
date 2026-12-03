@@ -19,14 +19,14 @@ export const chakravyuh: Project = {
   figureLayout: 'chart',
   figures: [
     {
-      src: '/images/chakravyuh-reward-fix.webp',
-      width: 1385,
-      height: 791,
-      alt: 'Bar chart from the Chakravyuh repo comparing v1 and v2 of the analyzer: detection 100% then 99.3%, false-positive rate 36% then 6.7%, F1 96.0% then 99.0%.',
+      src: '/images/chakravyuh-results.webp',
+      width: 2100,
+      height: 1200,
+      alt: 'Bar chart comparing v1 and v2 of the Chakravyuh analyzer: detection 100% then 99.3%, false positives 36% then 6.7%, F1 96% then 99%.',
     },
   ],
   caption:
-    'The reward-hacking fix, from the repo. Detection holds at 99.3% while false positives fall from 36% to 6.7% (144 scam and 30 benign test cases).',
+    'The reward-hacking fix, redrawn from the repo’s evaluation. Detection holds at 99.3% while false positives fall from 36% to 6.7% (144 scam and 30 benign test cases).',
   numbers: [
     { value: '99.3%', label: 'of 144 scam scenarios detected' },
     { value: '6.7%', label: 'false positives on benign chats, down from 36%' },
@@ -46,7 +46,7 @@ export const chakravyuh: Project = {
     { term: 'Stack', detail: 'PyTorch, Hugging Face TRL and PEFT, OpenEnv, FastAPI, Gradio, Docker' },
   ],
   links: [
-    { label: 'Source on GitHub', href: 'https://github.com/omkarrr88/Chakravyuh' },
+    { label: 'Source on GitHub', href: 'https://github.com/UjjwalPardeshi/Chakravyuh' },
     { label: 'Live demo', href: 'https://ujjwalpardeshi-chakravyuh.hf.space/demo/' },
   ],
 }
@@ -92,6 +92,47 @@ export const vayunetra: Project = {
   links: [
     { label: 'Source on GitHub', href: 'https://github.com/omkarrr88/VayuNetra' },
     { label: 'Live console', href: 'https://vayunetra-aqi.vercel.app' },
+  ],
+}
+
+export const chhatri: Project = {
+  id: 'chhatri',
+  featured: true,
+  title: 'Chhatri',
+  subtitle: 'Income cover for Paytm merchants, where the claim starts itself',
+  category: 'AI agents · Fintech',
+  date: 'October 2026',
+  place: 'Mumbai',
+  placement: 'Top 10 of 7,500 teams · Paytm Build for India AI Hackathon',
+  hook: 'When heavy rain or illness stops a shop’s sales, Paytm’s own payments data already shows the loss. The shopkeeper shouldn’t have to file a claim to prove it.',
+  figureLayout: 'screen',
+  figures: [
+    {
+      src: '/images/chhatri-overview.webp',
+      width: 1600,
+      height: 1000,
+      alt: 'The Chhatri overview: “The claim starts itself.”, beside a phone showing a Paytm chat where a shopkeeper in Parel is paid ₹1,380 after heavy rain cut her sales, with no claim needed.',
+    },
+  ],
+  caption: 'The live demo’s overview. The storm replay uses real rainfall from 19 August 2025 and simulated sales.',
+  numbers: [
+    { value: '4 min', label: 'from the weather trigger to the credit, in the storm replay' },
+    { value: '312', label: 'shops paid in the storm replay' },
+    { value: '0', label: 'claim forms or documents for a weather payout' },
+  ],
+  body: [
+    'When a storm drops a ward’s sales during a weather alert, Chhatri pays every insured shop there automatically, the same evening. When one shop goes quiet because its owner is ill, it checks in on WhatsApp in Hindi and settles with one photo of a hospital slip, once the treating doctor confirms the visit.',
+    'The AI builds the case; a deterministic policy engine decides the money, and every step goes into a hash-chained audit log anyone can verify. Anything simulated is labelled as simulated, all the way to the console header.',
+  ],
+  facts: [
+    { term: 'My part', detail: 'The merchant mini-app and the claims console, the Telegram channel, the pricing simulator and the live evaluation page' },
+    { term: 'Tested', detail: '4,941 backend tests (97.9% coverage), 1,426 frontend tests' },
+    { term: 'Caveat', detail: 'Sales, alerts, KYC and payouts are simulated and labelled; the weather is real' },
+    { term: 'Stack', detail: 'Python, FastAPI, LightGBM, Gemini, Sarvam AI, n8n, React, TypeScript, Leaflet, WhatsApp Cloud API, Docker' },
+  ],
+  links: [
+    { label: 'Source on GitHub', href: 'https://github.com/UjjwalPardeshi/Chhatri' },
+    { label: 'Live demo', href: 'https://chhatri.vercel.app' },
   ],
 }
 
@@ -147,8 +188,7 @@ export const fitmon: Project = {
     { term: 'Stack', detail: 'Kotlin, Jetpack Compose, CameraX, MediaPipe, Room, Firebase Auth and Firestore, Filament' },
   ],
   links: [
-    { label: 'Source on GitHub', href: 'https://github.com/omkarrr88/ClashFit' },
-    { label: 'Project site', href: 'https://fitmon-iqoo.vercel.app' },
+    { label: 'Source on GitHub', href: 'https://github.com/omkarrr88/Fitmon' },
   ],
 }
 
@@ -182,7 +222,7 @@ export const smartPuc: Project = {
   title: 'Smart PUC',
   subtitle: 'Vehicle emission records that no single party can fake',
   category: 'Blockchain · IoT',
-  date: 'May 2026',
+  date: 'April 2026',
   placement: 'Research prototype',
   hook: 'Bharat Stage VI limits five pollutants. A check that looks only at CO2 missed 246 violations in 5,000 synthetic samples.',
   figures: [],
@@ -200,7 +240,7 @@ export const smartPuc: Project = {
     { term: 'Status', detail: 'Benchmarked on a local Hardhat network' },
     { term: 'Stack', detail: 'Solidity, Hardhat, OpenZeppelin, FastAPI, Web3.py, scikit-learn' },
   ],
-  links: [{ label: 'Source on GitHub', href: 'https://github.com/omkarrr88/Smart_PUC' }],
+  links: [{ label: 'Source on GitHub', href: 'https://github.com/Abhinav1825/Smart_PUC' }],
 }
 
 export const v2v: Project = {
@@ -209,8 +249,8 @@ export const v2v: Project = {
   short: 'V2V',
   subtitle: 'Vehicles that warn each other before a collision',
   category: 'Research · Vehicle safety',
-  date: 'May 2026',
-  placement: 'Finalist · Avishkar 2025 · Paper under review',
+  date: '2025–2026',
+  placement: 'Finalist · Avishkar 2025 · Paper accepted',
   hook: 'Every connected car already broadcasts its position, speed and acceleration. I built a collision-risk score from just those fields.',
   figureLayout: 'chart',
   figures: [
@@ -239,7 +279,7 @@ export const v2v: Project = {
 }
 
 /** Newest and strongest first within each group; add a project here and it appears everywhere. */
-const ALL: readonly Project[] = [chakravyuh, vayunetra, fitmon, debugger_, smartPuc, v2v]
+const ALL: readonly Project[] = [chakravyuh, vayunetra, chhatri, fitmon, debugger_, smartPuc, v2v]
 
 /** Large in the Work chapter. */
 export const featured: readonly Project[] = ALL.filter((p) => p.featured)

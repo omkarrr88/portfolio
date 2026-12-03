@@ -7,13 +7,38 @@
   margin-bottom: clamp(64px, 13svh, 150px);
 }
 
-.project__hook {
-  max-width: 21ch;
+/* The project's name comes first, so whoever followed a link sees what they opened. */
+.project__name {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: clamp(18px, 3svh, 30px);
+  text-shadow: var(--knockout);
+}
+
+.project__name-title {
   font-size: var(--headline);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.project__name-sub {
+  font: 500 12px/1.5 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.project__hook {
+  max-width: 34ch;
+  font-size: clamp(19px, 1.9vw, 27px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  text-shadow: var(--knockout);
 }
 
 /* ---------- The sheet ---------- */

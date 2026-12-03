@@ -210,7 +210,7 @@
 .tile--small {
   padding: 16px 44px 18px 18px;
   border: 1px solid var(--line-strong);
-  background: rgba(11, 10, 9, 0.62);
+  background: rgba(11, 10, 9, 0.84);
 }
 
 .tile--small:hover {
@@ -266,7 +266,7 @@
   }
 
   .result-tile__result {
-    font-size: clamp(34px, 4vw, 56px);
+    font-size: clamp(30px, 2.8vw, 46px);
   }
 
   .result-tile__event {
@@ -367,10 +367,13 @@
   gap: 10px;
 }
 
+/* Laptops: every result in one row, however many there are. */
 @media (min-width: 900px) {
   .results {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 }
 
@@ -384,7 +387,7 @@
   min-width: 0;
   padding: 18px 18px 44px;
   border: 1px solid var(--line-strong);
-  background: rgba(11, 10, 9, 0.62);
+  background: rgba(11, 10, 9, 0.84);
 }
 
 .result-tile:hover {
@@ -394,7 +397,7 @@
 }
 
 .result-tile__result {
-  font-size: clamp(38px, 4.6vw, 68px);
+  font-size: clamp(34px, 3.1vw, 58px);
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -511,7 +514,7 @@
   min-width: 0;
   padding: 18px 48px 20px 20px;
   border: 1px solid var(--line-strong);
-  background: rgba(11, 10, 9, 0.62);
+  background: rgba(11, 10, 9, 0.84);
 }
 
 .about-tile:hover {

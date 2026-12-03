@@ -13,8 +13,8 @@ const crumb = (id: string) => {
 }
 
 /**
- * One project in full: the problem, set large over the formation, then the
- * project sheet landing on top like a page put down on a table.
+ * One project in full: its name and the problem it answers, over the formation,
+ * then the project sheet landing on top like a page put down on a table.
  */
 export function ProjectPage({ id, ring }: { readonly id: string; readonly ring: number }) {
   const index = projects.findIndex((x) => x.id === id)
@@ -29,6 +29,10 @@ export function ProjectPage({ id, ring }: { readonly id: string; readonly ring: 
     <article className="project project--page" aria-labelledby="project-title">
       <header className="project__open" data-quiet>
         <Marker ring={ring} crumbs={metaFor({ kind: 'project', id }).crumbs} />
+        <p className="project__name">
+          <span className="project__name-title">{p.title}</span>
+          <span className="project__name-sub">{p.subtitle}</span>
+        </p>
         {p.hook ? (
           <p className="project__hook" data-split>
             {p.hook}

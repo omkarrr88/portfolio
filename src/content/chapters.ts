@@ -8,7 +8,7 @@ import type { Chapter } from './types'
 export const chapters: readonly Chapter[] = [
   { stage: 0, label: 'Intro', anchor: 'intro' },
   { stage: 1, label: 'Work', anchor: 'work' },
-  { stage: 3, label: 'Record', anchor: 'record' },
+  { stage: 3, label: 'Achievements', anchor: 'record' },
   { stage: 5, label: 'About', anchor: 'about' },
   { stage: 7, label: 'Contact', anchor: 'contact' },
 ]

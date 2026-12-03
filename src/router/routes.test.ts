@@ -66,12 +66,12 @@ describe('allPaths', () => {
     }
   })
 
-  it('covers home, six projects, five record items and four about items', () => {
+  it('covers home, seven projects, six record items and four about items', () => {
     expect(paths[0]).toBe('/')
-    expect(paths.filter((p) => p.startsWith('/work/'))).toHaveLength(6)
-    expect(paths.filter((p) => p.startsWith('/record/'))).toHaveLength(5)
+    expect(paths.filter((p) => p.startsWith('/work/'))).toHaveLength(7)
+    expect(paths.filter((p) => p.startsWith('/record/'))).toHaveLength(6)
     expect(paths.filter((p) => p.startsWith('/about/'))).toHaveLength(4)
-    expect(paths).toHaveLength(16)
+    expect(paths).toHaveLength(18)
   })
 })
 

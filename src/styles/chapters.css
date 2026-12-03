@@ -25,7 +25,23 @@
   font-size: clamp(68px, 15vw, 224px);
   line-height: 0.84;
   letter-spacing: -0.055em;
-  text-shadow: 0 0 60px rgba(11, 10, 9, 0.7);
+  text-shadow: var(--knockout);
+}
+
+/* Phones: the outer ring crosses the intro and the links, so they sit on a dark wash. */
+@media (max-width: 899px) {
+  .hero__body {
+    position: relative;
+  }
+
+  .hero__body::before {
+    content: '';
+    position: absolute;
+    inset: 30% -10% -6% -10%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(11, 10, 9, 0.9) 55%, rgba(11, 10, 9, 0));
+    pointer-events: none;
+  }
 }
 
 .hero__intro {
@@ -33,7 +49,7 @@
   margin-top: 28px;
   font-size: clamp(18px, 1.6vw, 22px);
   line-height: 1.4;
-  text-shadow: 0 0 30px rgba(11, 10, 9, 0.9);
+  text-shadow: var(--knockout);
 }
 
 /* Availability, then the two ways forward: write to me, or read the resume. */
@@ -49,7 +65,7 @@
   font-size: 16px;
   line-height: 1.45;
   color: var(--ink-2);
-  text-shadow: 0 0 30px rgba(11, 10, 9, 0.9);
+  text-shadow: var(--knockout);
 }
 
 .hero__dot {
@@ -100,6 +116,7 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
+  text-shadow: var(--knockout);
   transition: color 0.3s;
 }
 
@@ -131,7 +148,8 @@
 }
 
 .hero__side {
-  background: rgba(11, 10, 9, 0.4);
+  background: rgba(11, 10, 9, 0.78);
+  box-shadow: 0 0 48px 24px rgba(11, 10, 9, 0.78);
 }
 
 .hero__side-label {
@@ -191,6 +209,7 @@
 
 .hero__cue {
   grid-column: 1 / -1;
+  text-shadow: var(--knockout);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -251,11 +270,12 @@
   position: absolute;
   inset: -20% -12% -20% -8%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(11, 10, 9, 0.85), rgba(11, 10, 9, 0));
+  background: radial-gradient(closest-side, rgba(11, 10, 9, 0.92) 45%, rgba(11, 10, 9, 0));
   pointer-events: none;
 }
 
 .chapter-head__title {
+  text-shadow: var(--knockout);
   max-width: 19ch;
   font-size: var(--headline);
   line-height: 1.04;
@@ -268,13 +288,14 @@
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.55;
   color: var(--ink-2);
+  text-shadow: var(--knockout);
 }
 
 /* ---------- One-screen chapters: Work, Record, About ---------- */
 
 /* The gap above lets the camera finish its dive before the heading arrives; below it, the whole section fits one screen. */
 .chapter--screen {
-  padding: 30svh var(--gutter) 6svh;
+  padding: clamp(112px, 19svh, 240px) var(--gutter) 6svh;
 }
 
 .chapter--screen .chapter-head {
@@ -305,7 +326,7 @@
 }
 
 .hero__brands {
-  --brand-h: 18px;
+  --brand-h: 14px;
   justify-content: space-between;
   width: 100%;
   padding-top: 14px;

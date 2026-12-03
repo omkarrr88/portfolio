@@ -13,7 +13,7 @@ export function RecordChapter() {
     <section id="record" className="chapter chapter--screen" aria-labelledby="record-title" data-chapter data-stage={3}>
       <ChapterHead
         ring={4}
-        label="Record"
+        label="Achievements"
         titleId="record-title"
         title={record.title()}
         lede={record.lede()}

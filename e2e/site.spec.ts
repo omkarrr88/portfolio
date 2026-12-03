@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test'
 const CHAPTERS = [
   { id: 'intro', ring: 'Ring 07', label: 'Intro' },
   { id: 'work', ring: 'Ring 06', label: 'Work' },
-  { id: 'record', ring: 'Ring 04', label: 'Record' },
+  { id: 'record', ring: 'Ring 04', label: 'Achievements' },
   { id: 'about', ring: 'Ring 02', label: 'About' },
   { id: 'contact', ring: 'Centre', label: 'Contact' },
 ] as const
@@ -13,12 +13,14 @@ const CHAPTERS = [
 const PAGES = [
   { path: '/work/chakravyuh', h1: 'Chakravyuh' },
   { path: '/work/vayunetra', h1: 'VayuNetra' },
+  { path: '/work/chhatri', h1: 'Chhatri' },
   { path: '/work/fitmon', h1: 'Fitmon' },
   { path: '/work/debugger', h1: 'PyTorch Training Run Debugger' },
   { path: '/work/smart-puc', h1: 'Smart PUC' },
   { path: '/work/v2v', h1: 'V2V Blind Spot Detection' },
   { path: '/record/meta-pytorch', h1: 'Meta PyTorch Hackathon' },
   { path: '/record/et-ai', h1: 'ET AI Hackathon 2.0' },
+  { path: '/record/paytm', h1: 'Paytm Build for India AI Hackathon, Mumbai' },
   { path: '/record/iqoo', h1: 'iQOO Hackathon 2026, Pune City Battle' },
   { path: '/record/avishkar', h1: 'Avishkar Research Project Competition 2025' },
   { path: '/record/paper', h1: /^Vehicle-to-Vehicle Communication/ },
@@ -64,8 +66,8 @@ test.describe('the home scroll', () => {
     await page.goto('/')
     const ids = await page.locator('main [data-chapter]').evaluateAll((els) => els.map((el) => el.id))
     expect(ids).toEqual(CHAPTERS.map((c) => c.id))
-    await expect(page.locator('#work .tile')).toHaveCount(6)
-    await expect(page.locator('#record .result-tile')).toHaveCount(4)
+    await expect(page.locator('#work .tile')).toHaveCount(7)
+    await expect(page.locator('#record .result-tile')).toHaveCount(5)
     await expect(page.locator('#record .paper-tile')).toHaveCount(1)
     await expect(page.locator('#about .about-tile')).toHaveCount(4)
     await expect(page.locator('#contact form.letter')).toHaveCount(1)
@@ -93,7 +95,7 @@ test.describe('the home scroll', () => {
 
   test('shows the organisers’ logos beside the hackathon results', async ({ page }) => {
     await page.goto('/')
-    for (const brand of ['meta', 'pytorch', 'economic-times', 'iqoo']) {
+    for (const brand of ['meta', 'pytorch', 'economic-times', 'iqoo', 'paytm']) {
       await expect(page.locator(`.hero__brands .brand--${brand} svg`)).toHaveCount(1)
       await expect(page.locator(`#record .brand--${brand} svg`)).toHaveCount(1)
     }
@@ -173,7 +175,7 @@ test.describe('between the scroll and the pages', () => {
     await expect(page.locator('.hud__ring')).toContainText('Work / Chakravyuh')
 
     await page.goBack()
-    await expect(page.locator('#work .tile')).toHaveCount(6)
+    await expect(page.locator('#work .tile')).toHaveCount(7)
     await expect(page.locator('.hud__ring')).toContainText('Ring 06')
     const after = await page.evaluate(() => window.scrollY)
     expect(Math.abs(after - before)).toBeLessThan(120)
@@ -196,8 +198,8 @@ test.describe('between the scroll and the pages', () => {
     const dialog = page.getByRole('dialog', { name: 'Index' })
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('[aria-current="page"]')).toHaveText('Terna')
-    // Home, 4 chapters, 6 projects, 5 record items, 4 About parts, then 4 contact links.
-    await expect(dialog.getByRole('link')).toHaveCount(1 + 4 + 6 + 5 + 4 + 4)
+    // Home, 4 chapters, 7 projects, 6 achievement items, 4 About parts, then 4 contact links.
+    await expect(dialog.getByRole('link')).toHaveCount(1 + 4 + 7 + 6 + 4 + 4)
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
 

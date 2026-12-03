@@ -56,7 +56,7 @@ export function Intro() {
       </div>
       <p className="hero__cue" aria-hidden="true">
         <span className="hero__cue-line" />
-        Work, record, about, contact. Scroll inward.
+        Work, achievements, about, contact. Scroll inward.
       </p>
     </section>
   )

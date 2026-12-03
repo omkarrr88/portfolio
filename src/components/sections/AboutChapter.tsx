@@ -5,7 +5,6 @@ import { TileLink } from '../Tiles'
 
 const [job] = experience
 const [degree, ...school] = education
-const toolCount = skills.reduce((n, g) => n + g.items.length, 0)
 const FIRST_TOOLS = ['Python', 'TypeScript', 'React', 'Node.js', 'FastAPI', 'PyTorch', 'PostgreSQL', 'LangGraph', 'Docker']
 
 /** Ring 02: the job, the degree, leadership and the toolkit, each a way into its own page. */
@@ -50,7 +49,7 @@ export function AboutChapter() {
         <li className="about-grid__wide">
           <TileLink to="/about/toolkit" className="about-tile">
             <span className="about-tile__kind">
-              Toolkit · {skills.length} groups, {toolCount} tools
+              Toolkit · {skills.length} areas
             </span>
             <h3 className="about-tile__title">What I reach for</h3>
             <span className="about-tile__line">{FIRST_TOOLS.join(' · ')} …</span>

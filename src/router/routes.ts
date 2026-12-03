@@ -28,7 +28,7 @@ export interface Section {
 /** Each section is a chapter of the home scroll: /#work and so on. */
 export const SECTIONS: readonly Section[] = [
   { key: 'work', label: 'Work', href: '/#work' },
-  { key: 'record', label: 'Record', href: '/#record' },
+  { key: 'record', label: 'Achievements', href: '/#record' },
   { key: 'about', label: 'About', href: '/#about' },
   { key: 'contact', label: 'Contact', href: '/#contact' },
 ]

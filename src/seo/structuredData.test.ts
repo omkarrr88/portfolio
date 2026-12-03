@@ -34,14 +34,14 @@ describe('structured data', () => {
 
   it('names a project as source code, with its repo', () => {
     const code = byType(graphOf('/work/chakravyuh'), 'SoftwareSourceCode')
-    expect(code?.codeRepository).toBe('https://github.com/omkarrr88/Chakravyuh')
+    expect(code?.codeRepository).toBe('https://github.com/UjjwalPardeshi/Chakravyuh')
     expect(code?.dateCreated).toBe('2026-04')
     expect(code?.author).toEqual({ '@id': `${ORIGIN}/#person` })
   })
 
   it('names the paper as a scholarly article with its status', () => {
     const article = byType(graphOf('/record/paper'), 'ScholarlyArticle')
-    expect(article?.creativeWorkStatus).toBe('Submitted, under peer review')
+    expect(article?.creativeWorkStatus).toBe('Accepted, in press')
   })
 
   it('points a result at the projects it was won with', () => {

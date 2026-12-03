@@ -14,7 +14,7 @@ export function ChapterHead({ ring, label, titleId, title, lede }: ChapterHeadPr
   return (
     <header className="chapter-head" data-quiet data-land>
       <p className="marker" data-reveal>
-        <span className="marker__ring">{ring === 0 ? '··' : pad(ring)}</span>
+        <span className="marker__ring">{pad(ring)}</span>
         <span className="marker__rule" aria-hidden="true" />
         <span className="marker__label">{label}</span>
       </p>

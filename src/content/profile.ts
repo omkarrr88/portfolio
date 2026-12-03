@@ -28,11 +28,12 @@ export const experience: readonly Experience[] = [
     place: 'Navi Mumbai',
     period: 'Jan 2026 – Present',
     points: [
-      'Build and ship full-stack features for several internal products using React, Node.js, Python and PostgreSQL, along with the REST/GraphQL APIs and database schemas behind them.',
-      'Write unit, integration and end-to-end tests for what I build, and maintain the GitHub Actions and Railway pipelines that run them on every push.',
-      'Handle deployments, monitoring and production issues across staging and production, and work with the team to turn requirements into shipped features.',
+      'TraceCal 360: a multi-tenant SaaS for ISO 9001 instrument calibration, with recalls and out-of-tolerance notices, XLSX registers, AI extraction of calibration certificates, two-factor auth, and tenant isolation through PostgreSQL row-level security.',
+      '5Genie CRM: a multi-tenant SaaS for real-estate developers on 12 NestJS microservices, covering inventory, quotations, GST and RERA rules, demand letters over email and WhatsApp, and Razorpay billing.',
+      'Buddl: the web app for an AI decision engine whose comparisons cite a source for every value: a component library from the Figma design system, an encrypted API layer, the chat and decision screens, and an admin console.',
+      'Write the tests, CI/CD and deployments for what I ship, across staging and production.',
     ],
-    stack: ['React', 'Node.js', 'Python', 'Prisma', 'PostgreSQL', 'GraphQL', 'GitHub Actions', 'Railway'],
+    stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'GitHub Actions', 'Railway', 'Google Cloud Run'],
   },
 ]
 
@@ -58,25 +59,19 @@ export const education: readonly Education[] = [
 ]
 
 export const skills: readonly SkillGroup[] = [
-  { group: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 'SQL', 'HTML', 'CSS'] },
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Kotlin', 'Java', 'SQL'] },
+  { group: 'Backend', items: ['Node.js', 'NestJS', 'Express.js', 'FastAPI', 'Flask', 'Prisma', 'REST', 'GraphQL', 'WebSockets'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS'] },
   {
-    group: 'AI engineering',
-    items: ['RAG', 'LLM APIs', 'MCP', 'LangChain', 'LangGraph', 'pgvector', 'OpenEnv', 'Gradio', 'Hugging Face Transformers', 'TRL', 'PEFT', 'Hugging Face Spaces', 'LoRA and GRPO fine-tuning'],
+    group: 'AI & LLMs',
+    items: ['LLM APIs (Gemini, Claude, OpenAI)', 'RAG', 'LangGraph', 'LangChain', 'MCP', 'pgvector', 'Hugging Face Transformers', 'TRL', 'PEFT', 'LoRA and GRPO fine-tuning'],
   },
-  {
-    group: 'ML & data',
-    items: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'NLTK', 'OpenCV', 'MediaPipe', 'Pandas', 'NumPy', 'Streamlit', 'Deep learning', 'NLP', 'Computer vision', 'Reinforcement learning'],
-  },
-  {
-    group: 'Web & frameworks',
-    items: ['React', 'Next.js', 'Node.js', 'Express.js', 'NestJS', 'Flask', 'FastAPI', 'Prisma', 'TailwindCSS', 'Vite', 'Three.js', 'WebSockets'],
-  },
-  { group: 'Mobile', items: ['Android', 'Jetpack Compose', 'CameraX', 'Room', 'Firebase Auth', 'Firestore'] },
-  { group: 'Databases', items: ['PostgreSQL', 'PostGIS', 'MySQL', 'MongoDB', 'Supabase', 'Redis', 'SQLAlchemy'] },
-  { group: 'Cloud & DevOps', items: ['Google Cloud', 'AWS', 'Docker', 'Railway', 'Vercel', 'GitHub Actions', 'Git'] },
-  { group: 'APIs & integration', items: ['REST APIs', 'GraphQL', 'JWT', 'OAuth', 'Shopify Admin API', 'BeautifulSoup'] },
-  { group: 'Blockchain', items: ['Solidity', 'Web3.js', 'Hardhat'] },
-  { group: 'Testing & monitoring', items: ['pytest', 'Vitest', 'Playwright', 'Sentry'] },
+  { group: 'Machine learning', items: ['PyTorch', 'scikit-learn', 'XGBoost', 'OpenCV', 'MediaPipe', 'Pandas', 'NumPy'] },
+  { group: 'Mobile', items: ['Android', 'Jetpack Compose', 'CameraX', 'Room', 'Firebase'] },
+  { group: 'Databases', items: ['PostgreSQL (row-level security, PostGIS)', 'Supabase', 'Redis', 'BullMQ', 'MongoDB', 'MySQL'] },
+  { group: 'Cloud & DevOps', items: ['Docker', 'GitHub Actions', 'Railway', 'Vercel', 'Google Cloud Run', 'AWS', 'Turborepo'] },
+  { group: 'Testing', items: ['Vitest', 'Playwright', 'pytest', 'Sentry'] },
+  { group: 'Blockchain', items: ['Solidity', 'Hardhat', 'Web3.py'] },
 ]
 
 export const achievements: readonly Achievement[] = [
@@ -111,6 +106,21 @@ export const achievements: readonly Achievement[] = [
     detail: 'Presented VayuNetra at the Hyderabad finale.',
     href: 'https://economictimes.indiatimes.com/et-ai-hackathon/2nd-edition',
     wonWith: [{ projectId: 'vayunetra', note: 'Presented at the Hyderabad finale' }],
+  },
+  {
+    id: 'paytm',
+    kind: 'hackathon',
+    brands: ['paytm'],
+    short: 'Paytm AI Hackathon',
+    result: 'Top 10',
+    field: 'of 7,500 teams',
+    event: 'Paytm Build for India AI Hackathon, Mumbai',
+    eventShort: 'Paytm AI Hackathon',
+    organiser: 'Paytm',
+    place: 'Mumbai',
+    date: 'Oct 2026',
+    detail: 'Placed in the top 10 with Chhatri, in the AI-powered financial journeys track.',
+    wonWith: [{ projectId: 'chhatri', note: 'AI-powered financial journeys track' }],
   },
   {
     id: 'iqoo',
@@ -171,9 +181,9 @@ export const leadership: readonly Leadership[] = [
     href: 'https://www.instagram.com/reviveterna',
     peak: 'Hospitality HOD, Revive',
     roles: [
-      { title: 'Hospitality HOD', period: 'Jan 2025 – Jan 2026' },
-      { title: 'Senior Member', period: 'Jan 2024 – Jan 2025' },
-      { title: 'Committee Member', period: 'Dec 2022 – Jan 2024' },
+      { title: 'Hospitality HOD', period: '2024–25' },
+      { title: 'Senior Member', period: '2023–24' },
+      { title: 'Committee Member', period: '2022–23' },
     ],
     detail: 'Ran hospitality for 1,000+ attendees and guest judges with 50+ volunteers.',
   },
@@ -186,9 +196,9 @@ export const publication: Publication = {
     'Vehicle-to-Vehicle Communication for Blind Spot Detection and Accident Prevention Using Severity-Gated Collision Risk Indexing',
   role: 'Co-author',
   venue: 'Discover Internet of Things (Springer Nature)',
-  status: 'Submitted, under peer review',
-  stage: 'under-review',
-  date: 'April 2026',
+  status: 'Accepted, in press',
+  stage: 'accepted',
+  date: '2026',
   projectId: 'v2v',
 }
 

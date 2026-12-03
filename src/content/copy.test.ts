@@ -51,22 +51,22 @@ describe('the small helpers', () => {
 
 describe('the copy worked out from the data', () => {
   it('reads as it did when it was written by hand', () => {
-    expect(work.title()).toBe('Six builds, three hackathon results.')
+    expect(work.title()).toBe('Seven builds, four hackathon results.')
     expect(work.lede()).toBe(
-      'Chakravyuh, VayuNetra and Fitmon placed against 31,000, 15,000 and 7,000 teams. Open any project for the full write-up.',
+      'Chakravyuh, VayuNetra, Chhatri and Fitmon placed against 31,000, 15,000, 7,500 and 7,000 teams. Open any project for the full write-up.',
     )
-    expect(record.title()).toBe('Three hackathon results in 2026, and a paper under review.')
+    expect(record.title()).toBe('Four hackathon results in 2026, and an accepted paper.')
     expect(record.lede()).toBe(
       'Plus a finalist place in Mumbai University’s research competition. Open any of them for the story and the project behind it.',
     )
     expect(about.title()).toBe('I build full-stack products at Riamona.')
     expect(about.lede()).toContain('Full Stack Engineer since January 2026:')
     expect(about.lede()).toContain('three committees')
-    expect(heroResultsLabel()).toBe('2026, in three results')
+    expect(heroResultsLabel()).toBe('2026, in four results')
   })
 
-  it('keeps the hero to three results, hackathons only', () => {
-    expect(heroResults).toHaveLength(3)
+  it('keeps the hero to four results, hackathons only', () => {
+    expect(heroResults).toHaveLength(4)
     expect(heroResults.every((a) => a.kind === 'hackathon')).toBe(true)
   })
 

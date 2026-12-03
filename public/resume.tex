@@ -1,11 +1,27 @@
 \documentclass{resume} % Use the custom resume.cls style
 
 \usepackage[left=0.4in,top=0.35in,right=0.4in,bottom=0.35in]{geometry} % Document margins
-\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
-\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+% ATS: vector fonts with a Unicode map, so every character (bullets, dashes, ligatures) extracts as text.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% ATS: never split a word across lines.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlist[itemize]{label=\textbullet, leftmargin=1.2em, itemsep=1pt, parsep=0pt, topsep=1pt, partopsep=0pt}
+
+% A project's opening line: name and what it is on the left, the date on the right;
+% then the result and the links in a smaller line beneath.
+\newcommand{\project}[4]{\needspace{4\baselineskip}\textbf{#1} -- #2 \hfill {#3}\\[-1pt]{\small #4}}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+
 \name{OMKAR KADAM} % Your name
-\address{+91 9987703661 \\ \href{mailto:omkarkadam181188@gmail.com}{omkarkadam181188@gmail.com} \\ Navi Mumbai}
-\address{\href{https://www.linkedin.com/in/omkarrrr}{LinkedIn} \\ \href{https://github.com/omkarrr88}{GitHub} \\ \href{https://omkar-kadam.vercel.app}{Portfolio}}
+\address{+91 9987703661 \\ \href{mailto:omkarkadam181188@gmail.com}{omkarkadam181188@gmail.com} \\ Navi Mumbai, India}
+\address{\href{https://www.linkedin.com/in/omkarrrr}{linkedin.com/in/omkarrrr} \\ \href{https://github.com/omkarrr88}{github.com/omkarrr88} \\ \href{https://omkar-kadam.vercel.app}{omkar-kadam.vercel.app}}
 
 \begin{document}
 
@@ -15,7 +31,7 @@
 
 \begin{rSection}{OBJECTIVE}
 
-{I recently completed my BE in Information Technology from Terna Engineering College (Mumbai University, 2026), and I work as a Full Stack Engineer at Riamona Luxury \& Fashion Brands, where I build full-stack products end to end -- writing the code, the tests, the CI/CD, and running them in production. Day to day I work with React, Node.js, Python, Prisma, and PostgreSQL. In 2026 I placed 7th of 31,000+ teams at the Meta PyTorch Hackathon, top 10 of 15,000+ at the ET AI Hackathon 2.0, and top 7 of 7,000+ at the iQOO Hackathon Pune City Battle, and co-authored a research paper now under review at \textit{Discover Internet of Things} (Springer Nature). I'm looking for full-stack, platform, or ML engineering roles.}
+Full Stack Engineer at Riamona Luxury \& Fashion Brands, building multi-tenant SaaS products end to end in TypeScript and Python. Four top-10 hackathon finishes in 2026, including 7th of 31,000+ teams at the Meta PyTorch Hackathon, and a co-authored paper accepted in \textit{Discover Internet of Things} (Springer Nature). Looking for full-stack, platform or ML engineering roles.
 
 \end{rSection}
 
@@ -25,9 +41,9 @@
 
 \begin{rSection}{Education}
 
-{\bf Terna Engineering College, Nerul} -- BE Information Technology, Mumbai University \hfill {Nov 2022 -- June 2026}\\
-{\bf D.A.V. Public School, Airoli} -- CBSE 12th Science \hfill {June 2020 -- July 2022}\\
-{\bf D.A.V. Public School, Airoli} -- CBSE 10th \hfill {May 2020}
+{\bf Terna Engineering College, Nerul} -- BE Information Technology, Mumbai University \hfill Nov 2022 -- Jun 2026\\
+{\bf D.A.V. Public School, Airoli} -- CBSE 12th, Science \hfill 2022\\
+{\bf D.A.V. Public School, Airoli} -- CBSE 10th \hfill 2020
 
 \end{rSection}
 
@@ -37,11 +53,12 @@
 
 \begin{rSection}{EXPERIENCE}
 
-\textbf{Full Stack Engineer} -- Riamona Luxury and Fashion Brands Pvt. Ltd., \textit{Navi Mumbai} \hfill {Jan 2026 -- Present}
+\textbf{Full Stack Engineer} -- Riamona Luxury and Fashion Brands Pvt. Ltd., \textit{Navi Mumbai} \hfill Jan 2026 -- Present
 \begin{itemize}
-    \item Build and ship full-stack features for several internal products using React, Node.js, Python, and PostgreSQL, along with the REST/GraphQL APIs and database schemas behind them
-    \item Write unit, integration, and end-to-end tests for what I build, and maintain the GitHub Actions and Railway pipelines that run them on every push
-    \item Handle deployments, monitoring, and production issues across staging and production, and work with the team to turn requirements into shipped features
+    \item \textbf{TraceCal 360}: a multi-tenant SaaS for ISO 9001 instrument calibration, with recalls and out-of-tolerance notices, XLSX registers, AI extraction of calibration certificates, two-factor auth, and tenant isolation through PostgreSQL row-level security. \textit{Next.js, TypeScript, PostgreSQL, Redis, BullMQ.}
+    \item \textbf{5Genie CRM}: a multi-tenant SaaS for real-estate developers on 12 NestJS microservices, covering inventory, quotations, GST and RERA rules, demand letters over email and WhatsApp, and Razorpay billing. \textit{NestJS, React, PostgreSQL, Redis Streams.}
+    \item \textbf{Buddl}: the web app for an AI decision engine whose comparisons cite a source for every value: a component library from the Figma design system, an encrypted API layer, the chat and decision screens, and an admin console. \textit{React, TypeScript, Vite, Google Cloud Run.}
+    \item Write the tests, CI/CD and deployments for what I ship, across staging and production.
 \end{itemize}
 
 \end{rSection}
@@ -52,21 +69,19 @@
 
 \begin{rSection}{Technical Skills}
 
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
-Languages               & Python, JavaScript, TypeScript, Kotlin, Java, SQL, HTML, CSS \\
-AI Engineering          & RAG, LLM APIs, MCP, LangChain, LangGraph, pgvector, OpenEnv, Gradio, \\
-                        & Hugging Face (Transformers, TRL, PEFT, Spaces), LoRA and GRPO fine-tuning \\
-ML \& Data              & PyTorch, TensorFlow, Scikit-learn, NLTK, OpenCV, MediaPipe, Pandas, NumPy, \\
-                        & Streamlit, Deep Learning, NLP, Computer Vision, Reinforcement Learning \\
-Web \& Frameworks       & React, Next.js, Node.js, Express.js, NestJS, Flask, FastAPI, Prisma, \\
-                        & TailwindCSS, Vite, Three.js, WebSockets \\
-Mobile                  & Android, Jetpack Compose, CameraX, Room, Firebase (Auth, Firestore) \\
-Databases               & PostgreSQL, PostGIS, MySQL, MongoDB, Supabase, Redis, SQLAlchemy \\
-Cloud \& DevOps         & Google Cloud, AWS, Docker, Railway, Vercel, GitHub Actions, Git \\
-APIs \& Integration     & REST APIs, GraphQL, JWT, OAuth, Shopify Admin API, BeautifulSoup \\
-Blockchain              & Solidity, Web3.js, Hardhat \\
-Testing \& Monitoring   & pytest, Vitest, Playwright, Sentry \\
-\end{tabular}\\
+\begin{tabular}{ @{} >{\bfseries}l @{\hspace{4ex}} l }
+Languages            & TypeScript, JavaScript, Python, Kotlin, Java, SQL \\
+Backend              & Node.js, NestJS, Express.js, FastAPI, Flask, Prisma, REST, GraphQL, WebSockets \\
+Frontend             & React, Next.js, Vite, Tailwind CSS \\
+AI \& LLMs           & LLM APIs (Gemini, Claude, OpenAI), RAG, LangGraph, LangChain, MCP, pgvector, \\
+                     & Hugging Face (Transformers, TRL, PEFT), LoRA and GRPO fine-tuning \\
+Machine Learning     & PyTorch, scikit-learn, XGBoost, OpenCV, MediaPipe, Pandas, NumPy \\
+Mobile               & Android, Jetpack Compose, CameraX, Room, Firebase \\
+Databases            & PostgreSQL (row-level security, PostGIS), Supabase, Redis, BullMQ, MongoDB, MySQL \\
+Cloud \& DevOps      & Docker, GitHub Actions, Railway, Vercel, Google Cloud Run, AWS, Turborepo \\
+Testing              & Vitest, Playwright, pytest, Sentry \\
+Blockchain           & Solidity, Hardhat, Web3.py \\
+\end{tabular}
 
 \end{rSection}
 
@@ -76,19 +91,39 @@ Testing \& Monitoring   & pytest, Vitest, Playwright, Sentry \\
 
 \begin{rSection}{PROJECTS}
 
-\begin{itemize}
-\item \textbf{VayuNetra -- AI-Powered Urban Air Quality Intelligence (August 2026):} A LangGraph multi-agent platform that turns air quality readings into attributed, delivered interventions across 10 Indian cities (top 10 of 15,000+ teams, ET AI Hackathon 2.0): per-km\textsuperscript{2} PM2.5 source attribution (GBM + SHAP), 72-hour calibrated forecasts, RAG-cited enforcement dossiers with draft notice PDFs, and citizen advisories in 8 languages over app, Telegram, and IVR -- 16,529 modeled cells on zero-cost infrastructure. \href{https://github.com/omkarrr88/VayuNetra}{\textit{GitHub}}
+\project{Chakravyuh}{multi-agent reinforcement learning for UPI fraud detection}{Apr 2026}{7th of 31,000+ teams, Meta PyTorch Hackathon\sep\href{https://github.com/UjjwalPardeshi/Chakravyuh}{GitHub}}
+\begin{itemize}[before=\vspace{-\parskip}]
+    \item A five-agent OpenEnv environment. A Qwen2.5-7B analyzer fine-tuned with LoRA and GRPO detects 99.3\% of scams at 6.7\% false positives (36\% before a reward-hacking fix), statistically tied with Llama-3.3-70B. My part: the evaluation suite (frontier baselines, significance tests, leakage audit) and the Gradio demo.
+\end{itemize}
 
-\item \textbf{Chakravyuh -- Multi-Agent RL for UPI Fraud Detection (April 2026):} A five-agent OpenEnv RL environment (scammer, victim, analyzer, bank monitor, regulator) for UPI fraud (7th of 31,000+ teams, Meta PyTorch Hackathon). A Qwen2.5-7B analyzer fine-tuned with LoRA and GRPO reaches 99.3\% detection at 6.7\% false positives (36\% before a reward-hacking fix), statistically tied with Llama-3.3-70B at 10$\times$ fewer parameters. Built the evaluation suite (frontier baselines, significance tests, leakage audit) and the Gradio demo. \href{https://github.com/omkarrr88/Chakravyuh}{\textit{GitHub}}
+\project{VayuNetra}{hyperlocal air-quality intelligence for 10 Indian cities}{Aug 2026}{Top 10 of 15,000+ teams, ET AI Hackathon 2.0\sep\href{https://github.com/omkarrr88/VayuNetra}{GitHub}}
+\begin{itemize}[before=\vspace{-\parskip}]
+    \item A LangGraph multi-agent platform that attributes PM2.5 to its sources for every square kilometre (gradient boosting, SHAP), forecasts 72 hours ahead, gives inspectors RAG-cited dossiers, and sends advisories in 8 languages over app, Telegram and IVR. Built full stack: the ML models, the agent graph and API, and the React console.
+\end{itemize}
 
-\item \textbf{Fitmon -- Camera-Refereed Fitness Game (September 2026):} An Android fitness game where the front camera grades every rep (top 7 of 7,000+ teams, iQOO Pune City Battle). On-device MediaPipe pose tracking scores depth, range, tempo, and alignment, turned into damage against an adaptive boss; an on-device Gemma 3n coach cites only measured data. Kotlin, Jetpack Compose, CameraX, Room, Firebase; 836 JVM tests. \href{https://github.com/omkarrr88/ClashFit}{\textit{GitHub}}
+\project{Chhatri}{income cover for Paytm merchants, where the claim starts itself}{Oct 2026}{Top 10 of 7,500 teams, Paytm Build for India AI Hackathon\sep\href{https://github.com/UjjwalPardeshi/Chhatri}{GitHub}}
+\begin{itemize}[before=\vspace{-\parskip}]
+    \item When a storm drops a ward's sales, it pays every insured shop there the same day with no claim form; illness claims settle on WhatsApp from one photo of a hospital slip once the doctor confirms. The AI builds the case and a deterministic policy engine decides the money. My part: the merchant mini-app, the claims console, the Telegram channel, the pricing simulator and the evaluation page.
+\end{itemize}
 
-\item \textbf{PyTorch Training Run Debugger (April 2026):} An OpenEnv RL environment (Meta PyTorch Hackathon, Round 1) where AI agents debug broken training runs: 7 real failures (exploding/vanishing gradients, data leakage, overfitting, BatchNorm in eval mode, training-loop bugs, bad LR schedules), with rewards gated on what the agent has inspected. FastAPI, WebSockets, Hugging Face Spaces; 245 tests, 95\% coverage. \href{https://github.com/omkarrr88/PyTorch-Training-Run-Debugger}{\textit{GitHub}}
+\project{Fitmon}{an Android fitness game where the camera referees every rep}{Sep 2026}{Top 7 of 7,000+ teams, iQOO Hackathon 2026\sep\href{https://github.com/omkarrr88/Fitmon}{GitHub}}
+\begin{itemize}[before=\vspace{-\parskip}]
+    \item On-device MediaPipe pose tracking grades every rep on depth, range, tempo and alignment and turns it into damage against an adaptive boss; an on-device Gemma 3n coach speaks only from measured data. \textit{Kotlin, Jetpack Compose, CameraX, Room, Firebase.}
+\end{itemize}
 
-\item \textbf{V2V Communication for Blind Spot Detection and Accident Prevention (May 2026):} A simulation where vehicles warn each other about blind spots and likely collisions before they happen. Built the messaging between vehicles, the sensor data processing, and a risk score that decides when to alert the driver. The work became a research paper, now under review at \textit{Discover Internet of Things} (Springer Nature). \href{https://github.com/omkarrr88/V2V}{\textit{GitHub}}
+\project{PyTorch Training Run Debugger}{an RL environment where agents debug broken training runs}{Apr 2026}{Meta PyTorch Hackathon, online round\sep\href{https://github.com/omkarrr88/PyTorch-Training-Run-Debugger}{GitHub}}
+\begin{itemize}[before=\vspace{-\parskip}]
+    \item AI agents diagnose 7 real failures (exploding gradients, data leakage, BatchNorm left in eval mode, bad learning-rate schedules), with rewards gated on what they inspected first. \textit{FastAPI, WebSockets, Docker, HF Spaces.}
+\end{itemize}
 
-\item \textbf{Smart PUC (May 2026):} A blockchain-based system for monitoring vehicle emissions and PUC compliance in India. OBD devices sign live emission telemetry, testing stations validate it, and the records go on-chain so no single party can fake the data. Tracks all five Bharat Stage VI pollutants with physics-based models and an ML ensemble for fraud detection, and issues emission certificates as NFTs. Built with Solidity smart contracts (Hardhat, OpenZeppelin), a FastAPI/Web3.py backend, and a web dashboard. \href{https://github.com/omkarrr88/Smart_PUC}{\textit{GitHub}}
+\project{V2V Blind Spot Detection}{vehicles that warn each other before a collision}{2025 -- 2026}{Finalist, Avishkar 2025\sep Paper accepted, Springer Nature\sep\href{https://github.com/omkarrr88/V2V}{GitHub}}
+\begin{itemize}[before=\vspace{-\parskip}]
+    \item A collision-risk index from the five fields every vehicle already broadcasts (SAE J2735), with a severity gate against noisy alarms: AUC 0.987 against near-miss labels over 146,051 vehicle-pair observations in SUMO. Built the vehicle messaging, the sensor-data processing and the risk score.
+\end{itemize}
 
+\project{Smart PUC}{vehicle emission records that no single party can fake}{Apr 2026}{\href{https://github.com/Abhinav1825/Smart_PUC}{GitHub}}
+\begin{itemize}[before=\vspace{-\parskip}]
+    \item OBD devices sign emission telemetry, testing stations validate it, and records go on-chain; tracks all five BS-VI pollutants, flags fraud with an ML ensemble (F1 0.922 on synthetic attacks), and issues ERC-721 certificates. \textit{Solidity, Hardhat, FastAPI, Web3.py.}
 \end{itemize}
 
 \end{rSection}
@@ -99,7 +134,7 @@ Testing \& Monitoring   & pytest, Vitest, Playwright, Sentry \\
 
 \begin{rSection}{PUBLICATIONS}
 
-\textbf{Vehicle-to-Vehicle Communication for Blind Spot Detection and Accident Prevention Using Severity-Gated Collision Risk Indexing} -- Co-author, manuscript submitted to \textit{Discover Internet of Things} (Springer Nature); currently under peer review. \hfill {April 2026}
+{\raggedright\textbf{Vehicle-to-Vehicle Communication for Blind Spot Detection and Accident Prevention Using Severity-Gated Collision Risk Indexing}\\ Co-author\sep\textit{Discover Internet of Things} (Springer Nature)\sep Accepted, in press \hfill 2026\par}
 
 \end{rSection}
 
@@ -110,21 +145,14 @@ Testing \& Monitoring   & pytest, Vitest, Playwright, Sentry \\
 \begin{rSection}{Leadership / Extra-Curricular Activities}
 
 \begin{itemize}
-
-    \item {\bf 7th Place -- \href{https://www.scaler.com/school-of-technology/meta-pytorch-hackathon}{Meta PyTorch Hackathon} (Scaler School of Technology, Bengaluru, Apr 2026):} Out of 31,000+ teams: online round with \textit{PyTorch Training Run Debugger}, offline finals (top 800) with \textit{Chakravyuh}.
-
-    \item {\bf Top 10 -- \href{https://economictimes.indiatimes.com/et-ai-hackathon/2nd-edition}{ET AI Hackathon 2.0} (The Economic Times, Hyderabad, Aug 2026):} Placed in the top 10 of 15,000+ teams with \textit{VayuNetra}, presented at the Hyderabad finale.
-
-    \item {\bf Top 7 -- \href{https://iqoo.reskilll.com/}{iQOO Hackathon 2026, Pune City Battle} (iQOO, Pune, Sept 2026):} Placed in the top 7 of 7,000+ teams in the HealthTech track with \textit{Fitmon}.
-
-    \item {\bf Finalist -- Avishkar Research Project Competition 2025, Mumbai University:} Reached the finals of Mumbai University's inter-collegiate research competition with the V2V research project.
-
-    \item {\bf Computer Society of India, Terna Chapter -- Advisor (Oct 2025 -- Sep 2026), Vice Chairperson (Oct 2024 -- Oct 2025), Technical Executive (Nov 2023 -- Oct 2024):} Rose to Vice Chairperson, leading a 40-member team that ran 10+ AI/ML workshops and seminars.
-
-    \item {\bf Training \& Placement Cell, Terna -- Deputy Secretary (Nov 2024 -- Oct 2025), Hospitality Committee Member (Nov 2023 -- Nov 2024):} Worked with 20+ recruiters and ran mock interviews to get students placement-ready.
-
-    \item {\bf Revive Cultural Fest, Terna -- Hospitality HOD (Jan 2025 -- Jan 2026), Senior Member (Jan 2024 -- Jan 2025), Committee Member (Dec 2022 -- Jan 2024):} Ran hospitality for 1,000+ attendees and guest judges with 50+ volunteers.
-
+    \item \textbf{7th of 31,000+ teams -- Meta PyTorch Hackathon} (Bengaluru, Apr 2026), finals with \textit{Chakravyuh}
+    \item \textbf{Top 10 of 15,000+ teams -- ET AI Hackathon 2.0} (Hyderabad, Aug 2026), with \textit{VayuNetra}
+    \item \textbf{Top 10 of 7,500 teams -- Paytm Build for India AI Hackathon} (Mumbai, Oct 2026), with \textit{Chhatri}
+    \item \textbf{Top 7 of 7,000+ teams -- iQOO Hackathon 2026, Pune City Battle} (Sep 2026), with \textit{Fitmon}
+    \item \textbf{Finalist -- Avishkar Research Project Competition 2025}, Mumbai University, with the V2V research
+    \item \textbf{Vice Chairperson -- CSI, Terna Chapter} (2024--25): led a 40-member team that ran 10+ AI/ML workshops
+    \item \textbf{Deputy Secretary -- Training \& Placement Cell, Terna} (2024--25): 20+ recruiters, mock interviews
+    \item \textbf{Hospitality HOD -- Revive Cultural Fest, Terna} (2024--25): 1,000+ attendees, 50+ volunteers
 \end{itemize}
 
 \end{rSection}

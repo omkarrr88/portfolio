@@ -29,4 +29,6 @@
   --sheet-pad: clamp(20px, 3.6vw, 52px);
   --headline: clamp(31px, 4.2vw, 58px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Text set over the formation: a tight halo in the page colour, so ring lines pass behind the letters instead of through them. */
+  --knockout: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 14px rgba(11, 10, 9, 0.9), 0 0 32px rgba(11, 10, 9, 0.7);
 }

@@ -19,7 +19,7 @@ export function RecordPage({ id, ring }: { readonly id: string; readonly ring: n
   const { prev, next } = neighbours(ITEMS, index)
   const crumbs = metaFor({ kind: 'achievement', id }).crumbs
   const foot = (
-    <PageFoot within="Record" back={{ label: 'All results', href: '/#record' }} prev={toCrumb(prev)} next={toCrumb(next)} />
+    <PageFoot within="Achievements" back={{ label: 'All results', href: '/#record' }} prev={toCrumb(prev)} next={toCrumb(next)} />
   )
 
   if (id === publication.id) {
